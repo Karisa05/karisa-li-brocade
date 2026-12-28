@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黎锦画廊 Li Brocade Gallery ✿ Karisa</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Ma+Shan+Zheng&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--p1:#ff8fc7;--p2:#c9a0ff;--p3:#fff0f8;--d:#6b2a73;--g:linear-gradient(135deg,#ff8fc7,#c9a0ff)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Quicksand,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--d);background:linear-gradient(160deg,#fff0f8,#f3e8ff,#ffe3f1);background-size:300% 300%;animation:bg 14s ease infinite;min-height:100vh}
+@keyframes bg{50%{background-position:100% 100%}}
+.petal{position:fixed;top:-30px;font-size:20px;opacity:.7;pointer-events:none;animation:fall linear infinite;z-index:0}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+header{text-align:center;padding:34px 16px 10px;position:relative;z-index:1}
+h1{font-family:Pacifico,"Ma Shan Zheng",cursive;font-size:clamp(30px,7vw,52px);margin:0;background:var(--g);-webkit-background-clip:text;color:transparent;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+header p{margin:6px 0 0;font-weight:700}
+.by{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:20px;background:#fff;box-shadow:0 4px 14px #e6a6d655;font-size:13px}
+main{max-width:1050px;margin:auto;padding:12px 16px 90px;position:relative;z-index:1}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:14px 0}
+.seg{display:flex;background:#fff;border-radius:30px;padding:4px;box-shadow:0 4px 16px #d9a6ee44}
+.seg button{border:0;background:none;padding:8px 16px;border-radius:24px;font:700 14px Quicksand;color:var(--d);cursor:pointer;transition:.3s}
+.seg .on{background:var(--g);color:#fff;box-shadow:0 4px 12px #ff8fc788}
+input,select,textarea{font:500 14px Quicksand;border:2px solid #f1d0ec;border-radius:16px;padding:9px 14px;background:#fff;color:var(--d);outline:none;width:100%}
+input:focus,select:focus{border-color:var(--p2)}
+.search{max-width:220px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.chip{border:0;padding:7px 15px;border-radius:20px;background:#fff;font:700 13px Quicksand;color:var(--d);cursor:pointer;transition:.25s;box-shadow:0 2px 8px #e6a6d633}
+.chip:hover{transform:translateY(-3px) scale(1.06)}.chip.on{background:var(--g);color:#fff}
+.btn{border:0;background:var(--g);color:#fff;padding:10px 20px;border-radius:24px;font:700 14px Quicksand;cursor:pointer;box-shadow:0 6px 16px #c9a0ff88;transition:.25s}
+.btn:hover{transform:scale(1.07) rotate(-1deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:#ffffffd9;backdrop-filter:blur(8px);border-radius:24px;overflow:hidden;box-shadow:0 8px 24px #d9a6ee44;transition:.35s;animation:pop .6s both;position:relative}
+.card:hover{transform:translateY(-8px) rotate(.6deg);box-shadow:0 16px 34px #ff8fc766}
+@keyframes pop{from{opacity:0;transform:scale(.8) translateY(20px)}}
+.art{height:150px;position:relative}.art svg{width:100%;height:100%;display:block}
+.lock{height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#f6e7ff,#f6e7ff 10px,#ffeaf6 10px,#ffeaf6 20px);font-weight:700;font-size:13px;gap:4px}
+.lock b{font-size:34px}
+.body{padding:12px 14px 14px}.body h3{margin:0 0 4px;font-size:17px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 10px;border-radius:12px;background:#f3e0ff}
+.tag.pub{background:#ffe0f0}.meta{font-size:12.5px;margin:6px 0;opacity:.85}
+.row{display:flex;gap:6px;margin-top:8px}.row button{flex:1;border:0;border-radius:14px;padding:7px 4px;font:700 12px Quicksand;cursor:pointer;background:#f8ebff;color:var(--d);transition:.2s}
+.row button:hover{background:var(--p2);color:#fff}
+.heart{position:absolute;top:10px;right:10px;border:0;background:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;box-shadow:0 3px 10px #0002;z-index:2;transition:.25s}
+.heart:hover{transform:scale(1.2)}.heart.on{animation:beat .5s}
+@keyframes beat{50%{transform:scale(1.5)}}
+.fab{position:fixed;right:16px;bottom:16px;z-index:5}
+.drawer,.modal{position:fixed;inset:0;background:#6b2a7355;display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+.drawer.show,.modal.show{display:flex}
+.panel{background:#fff;border-radius:28px;padding:22px;max-width:440px;width:100%;max-height:85vh;overflow:auto;animation:pop .4s}
+.panel h2{font-family:Pacifico,"Ma Shan Zheng";margin:0 0 12px;color:#c25fb0}
+.panel label{font-weight:700;font-size:13px;display:block;margin:10px 0 4px}
+.mini{display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px;border-radius:16px;background:#fff0f8}
+.mini svg{width:60px;height:46px;border-radius:10px;flex:none}
+.toast{position:fixed;left:50%;bottom:80px;transform:translate(-50%,40px);background:var(--g);color:#fff;padding:10px 20px;border-radius:24px;font-weight:700;opacity:0;transition:.4s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;padding:20px;font-size:13px;position:relative;z-index:1}
+.empty{text-align:center;padding:40px;font-weight:700}
+.thread{height:7px;margin:16px auto 0;max-width:440px;border-radius:7px;background:repeating-linear-gradient(90deg,#ff8fc7 0 14px,#c9a0ff 14px 28px,#fff 28px 34px);background-size:68px 100%;animation:slide 2s linear infinite}
+@keyframes slide{to{background-position:68px 0}}
+.tabs{display:flex;justify-content:center;margin:6px auto 4px;width:max-content;max-width:100%}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.stat{background:#fffc;border-radius:20px;padding:8px 18px;text-align:center;box-shadow:0 4px 14px #d9a6ee44;animation:pop .6s both}
+.stat b{display:block;font-size:20px}.stat span{font-size:12px;opacity:.8}
+.art{cursor:pointer;overflow:hidden}.art svg{transition:.5s}.card:hover .art svg{transform:scale(1.12) rotate(1.5deg)}
+.sec{font-family:Pacifico,"Ma Shan Zheng";color:#c25fb0;text-align:center;margin:24px 0 12px}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.info{background:#fffd;border-radius:22px;padding:16px;box-shadow:0 6px 20px #d9a6ee44;animation:pop .6s both;transition:.3s}
+.info:hover{transform:translateY(-5px)}.info b{font-size:16px}.info p{margin:8px 0 0;font-size:14px;line-height:1.6}
+.lbl{max-width:520px}.lbl .big{height:220px;border-radius:20px;overflow:hidden;margin:10px 0}
+.lbl .lock{height:220px;border-radius:20px;margin:10px 0}.lbl h2{margin:6px 0;font-size:24px}
+.lbl table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}.lbl td{padding:7px 8px;border-bottom:1px dashed #f1d0ec;vertical-align:top}
+.lbl td:first-child{font-weight:700;width:34%;color:#c25fb0}
+.fam{background:#fff0f8;border-radius:16px;padding:10px 14px;font-size:13.5px;line-height:1.6}
+.note{font-size:12px;opacity:.75;margin:8px 0}.no{font-size:12px;opacity:.7;margin-right:4px}
+.lbl .seg{margin:0 auto 6px;width:max-content}details.dt{background:#fffd;border-radius:18px;padding:12px 16px;margin:8px 0;box-shadow:0 4px 14px #d9a6ee44}details.dt summary{cursor:pointer;font-weight:700}details.dt p{margin:8px 0;font-size:14px;line-height:1.6}.info a{color:#8e3fa8}.tabs{flex-wrap:wrap;justify-content:center}.tabs button{padding:8px 13px!important}
+.hero{text-align:center;padding:6px 0}.heroart{width:230px;height:175px;margin:0 auto 12px;border-radius:30px;overflow:hidden;box-shadow:0 14px 34px #c9a0ff88;animation:float 3s ease-in-out infinite}.heroart svg{width:100%;height:100%}
+.hero h2{font-family:Pacifico,"Ma Shan Zheng";color:#c25fb0;font-size:clamp(22px,5vw,34px);margin:8px 0}.nums{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.nums div{background:#fffc;border-radius:20px;padding:10px 18px;box-shadow:0 4px 14px #d9a6ee44;animation:pop .7s both}.nums b{display:block;font-size:22px;background:var(--g);-webkit-background-clip:text;color:transparent}.nums span{font-size:12px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.msgs{height:340px;overflow:auto;background:#fffc;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 20px #d9a6ee44}
+.m{max-width:85%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.55;animation:pop .4s}.m.bot{background:#f3e0ff;align-self:flex-start}.m.me{background:var(--g);color:#fff;align-self:flex-end}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.inp{display:flex;gap:8px}</style></head><body>
+<header>
+<h1 data-i="title"></h1>
+<p data-i="sub"></p>
+<span class="by" data-i="by"></span> <button class="chip" id="lang" style="margin-left:6px">EN</button>
+<div class="thread"></div></header>
+<main><div class="seg tabs" id="tabs"><button data-p="home" class="on" data-i="tHome"></button><button data-p="gal" data-i="tGal"></button><button data-p="guide" data-i="tGuide"></button><button data-p="about" data-i="tAbt"></button><button data-p="ai" data-i="tAI"></button></div><div class="stats" id="stats" style="display:none"></div><div id="home"></div><div id="gal" style="display:none">
+<div class="bar">
+ <div class="seg"><button id="mClass" class="on" data-i="mClass"></button><button id="mPub" data-i="mPub"></button></div>
+ <input class="search" id="q">
+ <button class="btn" id="addBtn" data-i="add"></button>
+</div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</div><div id="guide" style="display:none"></div><div id="about" style="display:none"></div><div id="ai" style="display:none"></div></main>
+<button class="btn fab" id="exBtn"><span data-i="ex"></span> (<span id="cnt">0</span>)</button>
+<div class="drawer" id="drawer"><div class="panel"><h2 data-i="exT"></h2><div id="exList"></div><button class="btn" onclick="drawer.classList.remove('show')" style="margin-top:10px" data-i="close"></button></div></div>
+<div class="modal" id="modal"><div class="panel"><h2 data-i="addT"></h2>
+<label data-i="fTitle"></label><input id="fTitle">
+<label data-i="fTheme"></label><select id="fTheme"><option value="Animal" data-i="Animal"></option><option value="Nature" data-i="Nature"></option><option value="Plant" data-i="Plant"></option><option value="Ritual" data-i="Ritual"></option></select>
+<label data-i="fTech"></label><input id="fTech">
+<label data-i="fSrc"></label><input id="fSrc">
+<label data-i="fCr"></label><input id="fCr">
+<label data-i="fPerm"></label><select id="fPerm"><option value="public" data-i="optPub"></option><option value="class" data-i="optCls"></option></select>
+<div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="save" data-i="save"></button><button class="btn" style="background:#ddd;color:#555;box-shadow:none" onclick="modal.classList.remove('show')" data-i="cancel"></button></div></div></div>
+<div class="modal" id="label"><div class="panel lbl" id="labelBox"></div></div>
+<div class="modal" id="login"><div class="panel"><h2 data-i="lgT"></h2><label data-i="lgU"></label><input id="lu" autocomplete="username"><label data-i="lgP"></label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')doLogin()"><p id="lgE" style="color:#c0392b;font-size:13px;min-height:18px"></p><button class="btn" onclick="doLogin()" data-i="lgB"></button></div></div>
+<div class="toast" id="toast"></div>
+<footer data-i="foot"></footer>
+<script>
+const $=id=>document.getElementById(id);
+let allW=[],lang='zh',mode='class',theme='All',works=[],fav=new Set();
+const THEMES=['All','Animal','Nature','Plant','Ritual'];
+const T={zh:{lgT:'登录',lgU:'用户名',lgP:'密码',lgB:'登录',lgBad:'用户名或密码错误',tHome:'🏠 首页',tGuide:'🎨 纹样图鉴',tAI:'🤖 黎锦助手',photo:'📷 添加真实照片',tGal:'🖼️ 展览画廊',tAbt:'📜 关于黎锦',stTotal:'作品总数',stPub:'可公开展示',stCls:'仅限课堂',viewD:'查看展签',lblNo:'作品编号',lblTech:'工艺说明',lblSrc:'资料来源',lblCr:'署名',fam:'纹样类别',viewAs:'切换展签视图：',note:'图案为仿黎锦配色（黑底配红、黄、白、绿）绘制的示意图，并非实物照片。可点击“添加真实照片”上传实物图。',restricted:'该作品的图片、署名与来源仅限课堂使用，公开展签只保留简介。',howT:'系统如何运作',heritageT:'黎锦小百科',title:'✿ 黎锦画廊 ✿',sub:'海南黎锦纹样数字展签系统',by:'💖 作者：Karisa',mClass:'🎀 课堂视图',mPub:'🌍 公开视图',add:'＋ 添加作品',ex:'💗 迷你展览',exT:'我的迷你展览',close:'关闭',addT:'添加作品 ✨',fTitle:'纹样名称',fTheme:'主题',fTech:'工艺说明',fSrc:'资料来源',fCr:'署名（留空 = Karisa 策展人）',fPerm:'授权范围',optPub:'🌍 可公开展示',optCls:'🔒 仅限课堂',save:'保存',cancel:'取消',foot:'💜 系统 042 · C++ 后端 · Karisa 用爱制作 💜',search:'🔍 搜索纹样...',All:'全部',Animal:'动物',Nature:'自然',Plant:'植物',Ritual:'仪式',pub:'🌍 公开',cls:'🔒 课堂',lockT:'图片仅限课堂展示',hid:'署名与来源已隐藏',perm:'修改授权',del:'删除',none:'还没有作品 🌸',fvOn:'已加入迷你展览 💗',fvOff:'已移出',tg:'授权已修改 ✨',delQ:'确定删除这件作品吗？',need:'请先填写纹样名称 🌸',saved:'作品已保存 🎀',pickHint:'点击卡片上的 🤍 选择展览作品 🌸',noPub:'不可公开展示',lang:'EN'},
+en:{lgT:'Login',lgU:'Username',lgP:'Password',lgB:'Log in',lgBad:'Wrong username or password',tHome:'🏠 Home',tGuide:'🎨 Motif Guide',tAI:'🤖 Assistant',photo:'📷 Add real photo',tGal:'🖼️ Gallery',tAbt:'📜 About Li Brocade',stTotal:'Works',stPub:'Public',stCls:'Class only',viewD:'View label',lblNo:'Work No.',lblTech:'Technique',lblSrc:'Source',lblCr:'Credit',fam:'Motif family',viewAs:'Label view:',note:'Patterns are illustrations in Li-brocade colours (black ground with red, yellow, white, green), not photos. Use “Add real photo” to upload a real one.',restricted:'Image, credit and source are class-only. The public label keeps the short intro only.',howT:'How the system works',heritageT:'Li Brocade at a glance',title:'✿ Li Brocade Gallery ✿',sub:'Digital Exhibition Labels for Hainan Li Brocade Motifs',by:'💖 Made by Karisa',mClass:'🎀 Class View',mPub:'🌍 Public View',add:'＋ Add Work',ex:'💗 Mini Exhibition',exT:'My Mini Exhibition',close:'Close',addT:'Add a Work ✨',fTitle:'Motif name',fTheme:'Theme',fTech:'Technique notes',fSrc:'Source material',fCr:'Creator (empty = Karisa, Curator)',fPerm:'Permission',optPub:'🌍 Public allowed',optCls:'🔒 Class only',save:'Save',cancel:'Cancel',foot:'💜 System 042 · C++ Backend · Made with love by Karisa 💜',search:'🔍 Search motifs...',All:'All',Animal:'Animal',Nature:'Nature',Plant:'Plant',Ritual:'Ritual',pub:'🌍 Public',cls:'🔒 Class',lockT:'Image is class-only',hid:'Creator & source hidden',perm:'Change permission',del:'Delete',none:'No works yet 🌸',fvOn:'Added to mini exhibition 💗',fvOff:'Removed',tg:'Permission changed ✨',delQ:'Delete this work?',need:'Please enter a motif name 🌸',saved:'Work saved 🎀',pickHint:'Tap 🤍 on a card to pick works 🌸',noPub:'Not allowed in public',lang:'中文'}};
+const t=k=>T[lang][k];
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('q').placeholder=t('search');$('lang').textContent=t('lang');renderAbout();renderGuide();renderAI();render()}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function art(p,i){const b=['#d7263d','#f2b705','#f5f0e6','#3a9d5d'][i%4],a='#1c1830';let s='';
+ if(p==0)for(let y=0;y<4;y++)for(let x=0;x<4;x++)s+=`<path d="M${x*50+25} ${y*40+4}l18 16-18 16-18-16z" fill="${b}" opacity=".75"/>`;
+ if(p==1)for(let y=0;y<6;y++)s+=`<path d="M0 ${y*30+10}q25-22 50 0t50 0 50 0 50 0" fill="none" stroke="${b}" stroke-width="4"/>`;
+ if(p==2)for(let y=0;y<2;y++)for(let x=0;x<3;x++)s+=`<circle cx="${x*66+34}" cy="${y*70+42}" r="22" fill="${b}" opacity=".7"/><circle cx="${x*66+34}" cy="${y*70+42}" r="8" fill="#1c1830"/>`;
+ if(p==3)for(let x=-4;x<12;x++)s+=`<rect x="${x*22}" y="-10" width="9" height="200" fill="${b}" opacity=".7" transform="rotate(25 100 80)"/>`;
+ if(p==4)for(let y=0;y<5;y++)s+=`<polyline points="${[...Array(11)].map((_,k)=>`${k*20},${y*34+(k%2?8:26)}`).join(' ')}" fill="none" stroke="${b}" stroke-width="4"/>`;
+ if(p==5)for(let y=0;y<6;y++)for(let x=0;x<8;x++)s+=`<circle cx="${x*28+14+(y%2)*10}" cy="${y*28+12}" r="5" fill="${b}"/>`;
+ return `<svg viewBox="0 0 200 160" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="#2d2547"/></linearGradient></defs><rect width="200" height="160" fill="url(#g${i})"/>${s}</svg>`}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
+async function post(u,d){await fetch(u,{method:'POST',body:new URLSearchParams(d)})}
+async function load(){
+ const r=await fetch(`/api/works?mode=${mode}&theme=${encodeURIComponent(theme)}&q=${encodeURIComponent($('q').value)}`);
+ if(r.status==401){$('login').classList.add('show');return}
+ works=await r.json();allW=await (await fetch('/api/works?mode=class')).json();render()}
+function render(){
+ $('chips').innerHTML=THEMES.map(k=>`<button class="chip ${k==theme?'on':''}" onclick="theme='${k}';load()">${t(k)}</button>`).join('');
+ $('stats').innerHTML=[['🖼️',t('stTotal'),allW.length],['🌍',t('stPub'),allW.filter(w=>w.perm=='public').length],['🔒',t('stCls'),allW.filter(w=>w.perm!='public').length]].map(s=>`<div class="stat"><b>${s[0]} ${s[2]}</b><span>${s[1]}</span></div>`).join('');
+ $('cnt').textContent=fav.size;renderHome();
+ $('grid').innerHTML=works.length?works.map((w,k)=>`<div class="card" style="animation-delay:${k*.07}s;cursor:pointer" onclick="if(!event.target.closest('button'))openLabel(${w.id},mode)">
+  <button class="heart ${fav.has(w.id)?'on':''}" onclick="fv(${w.id})">${fav.has(w.id)?'💗':'🤍'}</button>
+  ${w.locked?`<div class="lock" style="cursor:pointer" onclick="openLabel(${w.id},mode)"><b>🔒</b>${t('lockT')}</div>`:`<div class="art" onclick="openLabel(${w.id},mode)">${pic(w)}</div>`}
+  <div class="body"><h3><span class="no">#${String(w.id).padStart(3,'0')}</span>${esc(w.title)}</h3><span class="tag ${w.perm=='public'?'pub':''}">${w.perm=='public'?t('pub'):t('cls')}</span> <span class="tag">${t(w.theme)}</span>
+  <div class="meta">${esc(w.tech)}</div>
+  ${w.locked?`<div class="meta"><i>${t('hid')}</i></div>`:`<div class="meta">✍️ ${esc(w.creator)}<br>📚 ${esc(w.source)}</div>`}
+  <div class="row"><button onclick="openLabel(${w.id},mode)">${t('viewD')}</button><button onclick="tg(${w.id})">${t('perm')}</button><button onclick="del(${w.id})">${t('del')}</button></div></div></div>`).join(''):`<div class="empty">${t('none')}</div>`}
+function fv(id){fav.has(id)?fav.delete(id):fav.add(id);toast(fav.has(id)?t('fvOn'):t('fvOff'));render()}
+async function tg(id){await post('/api/toggle',{id});toast(t('tg'));load()}
+async function del(id){if(!confirm(t('delQ')))return;fav.delete(id);await post('/api/delete',{id});load()}
+$('mClass').onclick=()=>{mode='class';$('mClass').className='on';$('mPub').className='';load()};
+$('mPub').onclick=()=>{mode='public';$('mPub').className='on';$('mClass').className='';load()};
+$('q').oninput=load;
+$('lang').onclick=()=>{lang=lang=='zh'?'en':'zh';applyLang()};
+$('addBtn').onclick=()=>$('modal').classList.add('show');
+$('save').onclick=async()=>{if(!$('fTitle').value.trim())return toast(t('need'));
+ await post('/api/add',{title:$('fTitle').value,theme:$('fTheme').value,tech:$('fTech').value,source:$('fSrc').value,creator:$('fCr').value,perm:$('fPerm').value});
+ $('modal').classList.remove('show');['fTitle','fTech','fSrc','fCr'].forEach(i=>$(i).value='');toast(t('saved'));load()};
+$('exBtn').onclick=async()=>{
+ const r=await fetch('/api/works?mode=public');const all=await r.json();
+ const l=all.filter(w=>fav.has(w.id));
+ $('exList').innerHTML=l.length?l.map(w=>`<div class="mini">${w.locked?'<span style="font-size:30px">🔒</span>':art(w.pat,w.id)}<div><b>${esc(w.title)}</b><br><small>${w.locked?t('noPub'):'✍️ '+esc(w.creator)}</small></div></div>`).join(''):t('pickHint');
+ $('drawer').classList.add('show')};
+for(let i=0;i<14;i++){const p=document.createElement('div');p.className='petal';p.textContent=['🌸','💮','✿','💗'][i%4];
+ p.style.left=Math.random()*100+'vw';p.style.animationDuration=8+Math.random()*10+'s';p.style.animationDelay=-Math.random()*10+'s';document.body.appendChild(p)}
+const KB={zh:['蛙纹类：蛙纹、蛙人纹及变形蛙纹在黎锦中数量最多，被称为纹样的“主导与灵魂”，寓意繁衍。〔来源：中国非遗网〕','自然景观类：黎锦纹样包含日月、山川、河流等自然景观，水纹是常见题材。〔来源：中国非遗网〕','动植物类：黎锦纹样取材于飞鸟、走兽、草木与花卉。〔来源：中国非遗网〕','人物与几何类：黎锦中有取材于传说与神话的人物纹，也有几何图案，如大力神纹。〔来源：中国非遗网〕','飞鸟类：如寓意忠贞的甘工鸟纹，常成对出现在婚仪织锦中。〔来源：中国文化报〕','星纹类：星星纹见于哈支系筒裙等黎锦。〔来源：Textiles Asia 2025〕'],
+en:['Frog family: frog, frog-human and stylised frog motifs are the most numerous on Li brocade, called its “soul”, and stand for reproduction. [Source: ihchina.cn]','Nature-scene family: Li patterns include sun, moon, mountains and rivers; water motifs are common. [Source: ihchina.cn]','Animal & plant family: patterns draw on birds, animals, trees and flowers. [Source: ihchina.cn]','Human & geometric family: human figures from legends and myths, plus geometric designs such as the Great Power Man motif. [Source: ihchina.cn]','Bird family: e.g. the Gan-gong bird, a symbol of fidelity, often paired on wedding brocade. [Source: China Culture Daily]','Star family: star motifs appear on Ha Li skirts. [Source: Textiles Asia 2025]']};
+const AB={zh:{how:[['📁','作品档案','每件作品有唯一编号，记录纹样名称、工艺说明和资料来源。同名纹样靠编号区分。'],['✍️','署名授权','设置“可公开”或“仅限课堂”，并记录作者希望使用的署名。'],['🏷️','主题展签','按主题挑选作品，组成迷你展览；公开展签会隐藏受限图片，只保留简介。']],
+facts:[['🏛️','非遗地位','黎锦约有3000年历史。黎族传统纺染织绣技艺2009年列入联合国教科文组织“急需保护的非物质文化遗产名录”，2024年12月5日又列入“人类非物质文化遗产代表作名录”。'],['🧵','四道工艺','纺、染、织、绣四个环节全部以手工完成，纺线取材于本地海岛棉或野麻。'],['🗺️','五大支系','海南黎族分为哈、杞、润、美孚、赛五个方言支系，各有自己的服饰与纹样风格。'],['🪵','踞腰织机','织者席地而坐，一手持分经棍分开经纱，一手持织锦木刀打紧纬线；一件成品常需三四个月。'],['🌸','160多种纹样','纹样分为自然景观、动植物、人物、生活场景四大类；蛙纹、蛙人纹及变形蛙纹数量最多，被称为纹样的“灵魂”。'],['📖','黄道婆','宋末元初的黄道婆曾在海南向黎族姐妹学习纺织技术，回到松江后将其传播开来。']]},
+en:{how:[['📁','Work Archive','Each work has a unique number with its name, technique and source. Same-name motifs are told apart by number.'],['✍️','Credit & Permission','Set “public” or “class only”, and record the credit name the creator wants.'],['🏷️','Themed Label','Pick works by theme to build a mini exhibition. Public labels hide restricted images and keep only the short intro.']],
+facts:[['🏛️','Heritage status','Li brocade has a history of about 3,000 years. The Li textile techniques were inscribed on UNESCO’s list of heritage in need of urgent safeguarding in 2009, and on the Representative List of the Intangible Cultural Heritage of Humanity on 5 Dec 2024.'],['🧵','Four crafts','Spinning, dyeing, weaving and embroidery are all done by hand; the yarn comes from local island cotton or wild hemp.'],['🗺️','Five branches','The Hainan Li people are grouped into five dialect branches: Ha, Qi, Run, Meifu and Sai, each with its own dress and pattern style.'],['🪵','Backstrap loom','The weaver sits on the ground, parting the warp with a shed stick and beating the weft tight with a wooden knife; one piece often takes three to four months.'],['🌸','160+ patterns','Patterns fall into four groups: nature scenes, animals & plants, people, and daily-life scenes. Frog, frog-human and stylised frog motifs are the most numerous, called the “soul” of the patterns.'],['📖','Huang Daopo','In the late Song / early Yuan era, Huang Daopo learned weaving from Li women in Hainan and later spread the skills in Songjiang.']]}};
+function renderAbout(){const a=AB[lang],z=lang=='zh',c=x=>`<div class="info"><b>${x[0]} ${x[1]}</b><p>${x[2]}</p></div>`;
+ $('about').innerHTML=`<h2 class="sec">${t('howT')}</h2><div class="cards3">${a.how.map(c).join('')}</div><h2 class="sec">${t('heritageT')}</h2><div class="cards3">${a.facts.map(c).join('')}</div><h2 class="sec">${z?GD.st:GD.enx.st}</h2><div class="info">${SRC.map(r=>`<p><a href="${r[1]}" target="_blank" rel="noopener">🔗 ${r[0]}</a></p>`).join('')}</div>`}
+function renderGuide(){const z=lang=='zh',g=z?GD.zh:GD.en,X=z?GD:GD.enx;
+ $('guide').innerHTML=`<h2 class="sec">${X.gt}</h2>${g.map(d=>`<details class="dt"><summary>${d[0]} ${d[1]}</summary><p>${d[2]}</p><small>📚 ${d[3]}</small></details>`).join('')}<h2 class="sec">${X.ct}</h2><div class="cards3">${X.colors.map(d=>`<div class="info"><b>${d[0]} ${d[1]}</b><p>${d[2]}</p></div>`).join('')}</div><p style="text-align:center;font-size:13px">${X.ct2}</p>`}
+function go(p){['home','gal','guide','about','ai'].forEach(k=>$(k).style.display=k==p?'':'none');document.querySelectorAll('#tabs button').forEach(b=>b.className=b.dataset.p==p?'on':'');$('stats').style.display=p=='gal'?'':'none';scrollTo({top:0,behavior:'smooth'})}
+function renderHome(){const z=lang=='zh',f=allW[Math.floor(Date.now()/4000)%Math.max(allW.length,1)];
+ $('home').innerHTML=`<div class="hero"><div class="heroart">${f?art(f.pat,f.id):''}</div><h2>${z?'走进海南黎锦的世界':'Step into the world of Hainan Li brocade'}</h2><p>${z?'约3000年的织造传统，160多种纹样，用线织成的“无字史书”。':'A 3,000-year weaving tradition with 160+ patterns, a history written in thread.'}</p><div class="nums"><div><b>3000+</b><span>${z?'年历史':'years'}</span></div><div><b>160+</b><span>${z?'种纹样':'patterns'}</span></div><div><b>5</b><span>${z?'大支系':'branches'}</span></div><div><b>2024</b><span>${z?'人类非遗代表作':'UNESCO list'}</span></div></div><div class="cta"><button class="btn" onclick="go('gal')">${t('tGal')}</button><button class="btn" onclick="go('guide')">${t('tGuide')}</button><button class="btn" onclick="go('ai')">${t('tAI')}</button></div></div>`}
+const KW=['蛙 frog','大力神 great hero power','甘工鸟 gan bird fidelity','槟榔 areca wedding flower','人物 人形 human figure','自然 nature sun moon mountain river','生活 life ritual hunting','非遗 联合国 unesco heritage list','四道 工艺 craft spinning dyeing weaving embroidery 纺 染 绣','支系 方言 branch dialect 哈 杞 润 美孚 赛','织机 loom 腰','纹样 patterns 160 category 种类','黄道婆 huang daopo','档案 编号 archive number','授权 署名 permission credit public 公开 课堂 class','展签 label theme exhibition 展览 主题','颜色 color colour 黑 红 绿 black red green'];
+function aiAnswer(q){q=q.toLowerCase();let b=-1,sc=0;KW.forEach((k,i)=>{const s=k.split(' ').filter(w=>q.includes(w)).length;if(s>sc){sc=s;b=i}});
+ const a=AB[lang],g=lang=='zh'?GD.zh:GD.en,cs=lang=='zh'?GD.colors:GD.enx.colors,L=[...g.map(d=>[d[1],d[2]]),...a.facts.map(d=>[d[1],d[2]]),...a.how.map(d=>[d[1],d[2]]),['🎨',cs.map(d=>d[1]+': '+d[2]).join('; ')]];
+ return b<0?(lang=='zh'?'我目前懂黎锦的纹样、工艺、支系、非遗地位、颜色，以及本系统的授权与展签。试试下面的问题吧 🌸':'I know Li motifs, crafts, branches, heritage status, colours, and this system’s permissions and labels. Try the questions below 🌸'):`<b>${L[b][0]}</b><br>${L[b][1]}`}
+function renderAI(){const z=lang=='zh',qs=z?['蛙纹是什么意思？','黎锦有哪些工艺？','怎么设置公开和课堂授权？','黎锦的颜色代表什么？','黎族有哪些支系？']:['What does the frog motif mean?','What are the Li brocade crafts?','How do public and class permissions work?','What do the colours mean?','What are the Li branches?'];
+ $('ai').innerHTML=`<div class="chat"><div class="msgs" id="msgs"><div class="m bot">${z?'你好，我是黎锦小助手 🌸 问我任何关于黎锦的问题吧！（基于本站引用资料的知识库问答）':'Hi, I’m the Li Brocade assistant 🌸 Ask me anything about Li brocade! (A knowledge-base Q&A built from the sources cited on this site.)'}</div></div><div class="qs">${qs.map(q=>`<button class="chip" onclick="say(this.textContent)">${q}</button>`).join('')}</div><div class="inp"><input id="aq" placeholder="${z?'输入你的问题…':'Type your question…'}" onkeydown="if(event.key=='Enter')say(this.value)"><button class="btn" onclick="say($('aq').value)">➤</button></div></div>`}
+function say(q){q=(q||'').trim();if(!q)return;const m=$('msgs');m.innerHTML+=`<div class="m me">${esc(q)}</div><div class="m bot" id="typing">…</div>`;$('aq').value='';m.scrollTop=m.scrollHeight;setTimeout(()=>{$('typing').outerHTML=`<div class="m bot">${aiAnswer(q)}</div>`;m.scrollTop=m.scrollHeight},650)}
+const GD={zh:[['🐸','蛙纹 / 蛙人纹','数量最多，被称为黎锦纹样的“主导与灵魂”，寓意繁衍。','中国非遗网 ihchina.cn'],['💪','大力神纹','取材于神话传说，象征先民渴望族群生存、繁衍与壮大。','学术论文（2024）'],['🐦','甘工鸟纹','寓意忠贞，常成对出现在婚仪织锦中。','中国文化报'],['🌺','槟榔花枝纹','象征婚恋吉祥，与鸟纹、蛙纹、人形纹一起组成婚礼织锦的“生活长卷”。','中国文化报'],['🧍','人物纹','取材于传说故事与神话人物。','中国非遗网'],['🏞️','自然景观纹','表现日月、山川、河流。','中国非遗网'],['🎎','生活场景纹','表现婚礼、祭祀、捕猎等场面。','中国非遗网']],
+colors:[['⚫','黑色','庄重、严肃'],['🔴','红色','生命力与希冀'],['🟢','绿色','自由与生命']],gt:'纹样图鉴',ct:'颜色的含义',st:'资料来源',ct2:'（黎锦底色多为黑、蓝，以彩线浮点织出图案）'};
+GD.en=[['🐸','Frog / frog-human motif','The most numerous motif, called the “lead and soul” of Li patterns; stands for reproduction.','ihchina.cn'],['💪','Great Power Man motif','Drawn from myth; symbolises the ancestors’ hope for the survival and growth of their people.','Academic paper (2024)'],['🐦','Gan-gong bird motif','A symbol of fidelity, often shown in pairs on wedding brocade.','China Culture Daily'],['🌺','Areca flower-branch motif','Stands for a happy marriage; combines with bird, frog and human motifs into a “scroll of life” on wedding brocade.','China Culture Daily'],['🧍','Human figures','Taken from legends and mythical characters.','ihchina.cn'],['🏞️','Nature scenes','Sun, moon, mountains and rivers.','ihchina.cn'],['🎎','Daily-life scenes','Weddings, rituals and hunting.','ihchina.cn']];
+GD.enx={colors:[['⚫','Black','solemn, serious'],['🔴','Red','vitality and hope'],['🟢','Green','freedom and life']],gt:'Motif Guide',ct:'What the colours mean',st:'Sources',ct2:'(Grounds are mostly black or blue, with coloured float stitches forming the patterns)'};
+const SRC=[['中国非遗网 ihchina.cn – 黎锦的艺术人文价值','https://www.ihchina.cn/luntan_details/24892.html'],['人民日报 2024-01-06 古老黎锦展新颜','https://paper.people.com.cn/rmrbwap/html/2024-01/06/nw.D110000renmrb_20240106_1-06.htm'],['中国文化报/光明网 非遗传播要跳出符号看到生活','https://m.gmw.cn/toutiao/2026-10/29/content_39072567.htm'],['UNESCO Silk Roads – Traditional Li textile techniques','https://en.unesco.org/silkroad/silk-road-themes/intangible-cultural-heritage/traditional-li-textile-techniques-spinning-dyeing'],['People’s Daily Online 2024-12-18 – Li brocade glows with new vitality','https://en.people.cn/n3/2024/1218/c90000-20255370.html'],['YAN Yan (2025), Textiles Asia 17(1) – Texting Collective Memory Through Li Brocade','https://ira.lib.polyu.edu.hk/bitstream/10397/113953/1/TA%20May%202025%20YAN%20Yan.pdf']];
+async function openLabel(id,m){const l=await (await fetch('/api/works?mode='+m)).json(),w=l.find(x=>x.id==id);if(!w)return;
+ const no=String(w.id).padStart(3,'0'),lk='🔒';
+ $('labelBox').innerHTML=`<div class="seg"><button class="${m=='class'?'on':''}" onclick="openLabel(${id},'class')">${t('mClass')}</button><button class="${m=='public'?'on':''}" onclick="openLabel(${id},'public')">${t('mPub')}</button></div>
+ ${w.locked?`<div class="lock"><b>🔒</b>${t('lockT')}</div>`:`<div class="art big">${pic(w)}</div>`}
+ <h2>${esc(w.title)}</h2><span class="tag ${w.perm=='public'?'pub':''}">${w.perm=='public'?t('pub'):t('cls')}</span> <span class="tag">${t(w.theme)}</span>
+ <table><tr><td>${t('lblNo')}</td><td>#${no}</td></tr><tr><td>${t('lblTech')}</td><td>${esc(w.tech)}</td></tr><tr><td>${t('lblSrc')}</td><td>${w.locked?lk:esc(w.source)}</td></tr><tr><td>${t('lblCr')}</td><td>${w.locked?lk:esc(w.creator)}</td></tr></table>
+ ${w.locked?`<div class="fam">${t('restricted')}</div>`:`<div class="fam"><b>${t('fam')}</b><br>${KB[lang][w.pat]}</div>`}
+ <div class="note">${t('note')}</div>${w.locked?'':`<button class="btn" style="background:#8e6bd8" onclick="pickPhoto(${w.id})">${t('photo')}</button> `}<button class="btn" onclick="$('label').classList.remove('show')">${t('close')}</button>`;
+ $('label').classList.add('show')}
+async function doLogin(){const r=await fetch('/api/login',{method:'POST',body:new URLSearchParams({u:$('lu').value,p:$('lp').value})});if(r.ok){$('lgE').textContent='';$('login').classList.remove('show');load()}else $('lgE').textContent=t('lgBad')}
+function pic(w){try{const p=localStorage.getItem('ph'+w.id);if(p)return `<img src="${p}" style="width:100%;height:100%;object-fit:cover">`}catch(e){}return art(w.pat,w.id)}
+function pickPhoto(id){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,640/im.width);c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{localStorage.setItem('ph'+id,c.toDataURL('image/jpeg',.8))}catch(e){}openLabel(id,'class');load()};im.src=r.result};r.readAsDataURL(f)};i.click()}
+applyLang();load();
+</script></body></html>
